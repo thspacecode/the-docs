@@ -153,6 +153,9 @@ export function Ontology(props: OntologyProps) {
         })
         panZoom.current = instance
         observer = new ResizeObserver(() => {
+          if (cancelled || !host.current) return
+          const { width, height } = host.current.getBoundingClientRect()
+          if (width <= 0 || height <= 0) return
           instance.resize()
           instance.fit()
           instance.center()
