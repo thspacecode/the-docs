@@ -54,6 +54,9 @@ jobs:
           mkdir release-packages
           pnpm -r --filter './packages/**' pack --pack-destination "$GITHUB_WORKSPACE/release-packages"
 
+      - name: Validate packed packages
+        run: node scripts/validate-packed-packages.mjs release-packages
+
       - name: Publish public packages with provenance
         run: |
           for package in release-packages/*.tgz; do
